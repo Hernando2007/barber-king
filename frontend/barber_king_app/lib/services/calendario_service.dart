@@ -53,8 +53,22 @@ class CalendarioService {
         title: titulo,
         description: descripcion,
         location: ubicacion,
-        start: tz.TZDateTime.from(inicio, tz.getLocation('UTC')),
-        end: tz.TZDateTime.from(fin, tz.getLocation('UTC')),
+        start: tz.TZDateTime(
+          tz.getLocation('UTC'),
+          inicio.year,
+          inicio.month,
+          inicio.day,
+          inicio.hour,
+          inicio.minute,
+        ),
+        end: tz.TZDateTime(
+          tz.getLocation('UTC'),
+          fin.year,
+          fin.month,
+          fin.day,
+          fin.hour,
+          fin.minute,
+        ),
       );
 
       final creado = await _plugin.createOrUpdateEvent(evento);
