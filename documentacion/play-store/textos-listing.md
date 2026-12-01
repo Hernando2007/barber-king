@@ -141,7 +141,6 @@ Responde el formulario así:
 | Reseñas | Sí | Sí (Supabase, Render) | Reputación de barberos | No |
 | Mensajes de chat | Sí | Sí (Supabase, Render, Groq) | Comunicación y asesor IA | No |
 | Archivos y documentos | Sí | Sí (Cloudinary, Groq) | Diploma y certificado del barbero | No |
-| Calendario del dispositivo | No | No | Se escribe un evento por cita confirmada | — |
 | Identificadores del dispositivo | Sí | Sí (Sentry) | Sesión, notificaciones y diagnóstico | Sí |
 | Registros de errores | Sí | Sí (Sentry) | Diagnóstico y seguridad | Sí |
 
