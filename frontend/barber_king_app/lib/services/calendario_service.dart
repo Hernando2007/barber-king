@@ -1,5 +1,6 @@
 import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/foundation.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 /// Agrega un evento al calendario del dispositivo cuando se confirma una cita.
 /// Pide el permiso la primera vez y no bloquea la reserva si el usuario lo niega.
@@ -51,10 +52,10 @@ class CalendarioService {
         calendario.id,
         title: titulo,
         description: descripcion,
-        start: inicio,
-        end: fin,
+        location: ubicacion,
+        start: tz.TZDateTime.from(inicio, tz.getLocation('UTC')),
+        end: tz.TZDateTime.from(fin, tz.getLocation('UTC')),
       );
-      evento.location = ubicacion;
 
       final creado = await _plugin.createOrUpdateEvent(evento);
       return creado?.isSuccess == true;
