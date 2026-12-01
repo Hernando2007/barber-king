@@ -34,6 +34,10 @@
 	<string>Barber King necesita acceso a tus fotos para subir imágenes de perfil, portafolio y recomendaciones de corte.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Barber King usa el micrófono al grabar video con la cámara.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Barber King agrega tus citas al calendario del dispositivo para que no olvides tu reserva.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Barber King agrega tus citas al calendario del dispositivo para que no olvides tu reserva.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

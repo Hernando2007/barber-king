@@ -97,7 +97,62 @@ extension _CrearCitaAcciones on _CrearCitaScreenState {
     );
 
     if (respuesta['success'] == true) {
+      // Agrega la cita al calendario del dispositivo (no bloquea la reserva).
+      await _agregarAlCalendario();
+      if (!mounted) return;
       Navigator.pop(context, true);
+    }
+  }
+
+  Future<void> _agregarAlCalendario() async {
+    final servicio = _servicioSeleccionado;
+    if (servicio == null) return;
+
+    final barbero = _listaBarberos.firstWhere(
+      (b) => b['id'] == _barberoId,
+      orElse: () => <String, dynamic>{},
+    );
+
+    final usuario = barbero['usuarios'];
+    final nombreBarbero = usuario is Map
+        ? '${usuario['nombres'] ?? ''} ${usuario['apellidos'] ?? ''}'.trim()
+        : 'Barbero';
+
+    final nombreServicio = (servicio['nombre'] ?? 'Servicio').toString();
+    final duracion = int.tryParse('${servicio['duracion'] ?? 30}') ?? 30;
+    final precio = servicio['precio'];
+
+    final partesHora = _hora!.split(':');
+    final hora = int.tryParse(partesHora.isNotEmpty ? partesHora[0] : '0') ?? 0;
+    final minuto = int.tryParse(partesHora.length > 1 ? partesHora[1] : '0') ?? 0;
+    final inicio = DateTime(
+      _fecha.year,
+      _fecha.month,
+      _fecha.day,
+      hora,
+      minuto,
+    );
+    final fin = inicio.add(Duration(minutes: duracion));
+
+    final titulo = 'Cita: $nombreServicio con $nombreBarbero';
+    final descripcion = 'Servicio: $nombreServicio\n'
+        'Barbero: $nombreBarbero\n'
+        'Duración: $duracion min\n'
+        'Precio: $precio\n'
+        'Cita confirmada en Barber King.';
+
+    try {
+      final ok = await CalendarioService().agregarCita(
+        titulo: titulo,
+        descripcion: descripcion,
+        inicio: inicio,
+        fin: fin,
+      );
+      if (ok && mounted) {
+        showAppSnack(context, 'Cita agregada al calendario.');
+      }
+    } catch (_) {
+      // No bloquea la reserva si falla el calendario.
     }
   }
 }

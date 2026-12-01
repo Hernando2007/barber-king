@@ -506,7 +506,7 @@ function construirUsuario() {
 <tr><td style="width:38%">Nombre del sistema</td><td>Barber King — reservas y gestión de barbería (app Android + API en la nube).</td></tr>
 <tr><td>Cliente</td><td>Barber King (barbería). Proyecto formativo del programa de Análisis y Desarrollo de Software.</td></tr>
 <tr><td>Autores</td><td>Hernando Botello Vargas y Yonanderson Marroquin — análisis, desarrollo Flutter, backend, base de datos y despliegue.</td></tr>
-<tr><td>Ficha del programa</td><td>____________________ (se completa a mano al entregar).</td></tr>
+<tr><td>Ficha del programa</td><td>3169657</td></tr>
 <tr><td>Fecha de elaboración</td><td>10 de noviembre de 2026.</td></tr>
 <tr><td>Versión del documento</td><td>1.0 (oficial).</td></tr>
 <tr><td>Documento</td><td>Manual de usuario · uno de los tres manuales del RA 03 (usuario, técnico e instalación).</td></tr>
