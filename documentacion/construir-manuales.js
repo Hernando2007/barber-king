@@ -56,6 +56,10 @@ tbody tr:nth-child(even) td { background: #f5f7fa; }
 .portada h1 { color: #0d1529; margin: 2mm 0 1mm; }
 .portada p { color: #5b6a80; margin: 0; }
 .logo-portada { display: block; margin: 0 auto 3mm; width: 30mm; height: auto; }
+.cabecera { position: absolute; top: 2.4mm; left: 16mm; right: 16mm; display: flex; align-items: center; gap: 2.4mm; height: 7.4mm; border-bottom: .35mm solid #e7dcbe; }
+.cabecera .sello { flex: none; width: 5.6mm; height: 5.6mm; background: url("data:image/png;base64,${LOGO_EMBLEM_DORADO}") center / contain no-repeat; }
+.cabecera .marca-txt { font-size: 7.8pt; font-weight: 700; letter-spacing: 1.7pt; text-transform: uppercase; color: #0d1529; }
+.cabecera .doc { margin-left: auto; font-size: 7pt; letter-spacing: .5pt; text-transform: uppercase; color: #7a8698; }
 svg text { font-family: "Segoe UI", Arial, sans-serif; }
 `;
 
@@ -73,10 +77,13 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 function libro(titulo, paginas) {
   const total = paginas.length;
   const html = paginas
-    .map(
-      (p, i) => `<div class="hoja"><div class="cuerpo">${p.c}</div>
-<div class="pie"><span>Barber King · ${titulo}</span><span>Página ${i + 1} de ${total}</span></div></div>`
-    )
+    .map((p, i) => {
+      const cabecera = p.c.includes('class="portada"')
+        ? ""
+        : `<div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">${esc(titulo)}</span></div>`;
+      return `<div class="hoja">${cabecera}<div class="cuerpo">${p.c}</div>
+<div class="pie"><span>Barber King · ${titulo}</span><span>Página ${i + 1} de ${total}</span></div></div>`;
+    })
     .join("\n");
   return `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>${titulo} · Barber King</title><style>${CSS}</style></head>

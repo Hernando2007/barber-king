@@ -132,6 +132,11 @@ tbody tr:nth-child(even) td { background: #f5f7fa; }
 
 .cierre { margin-top: 5mm; padding-top: 3mm; border-top: .35mm solid #d8dde5; font-size: 8.5pt; color: #5b6a80; }
 
+
+.cabecera { position: absolute; top: 2.4mm; left: 16mm; right: 16mm; display: flex; align-items: center; gap: 2.4mm; height: 7.4mm; border-bottom: .35mm solid #e7dcbe; }
+.cabecera .sello { flex: none; width: 5.6mm; height: 5.6mm; background: url("imagenes-despliegue/emblema-dorado.png") center / contain no-repeat; }
+.cabecera .marca-txt { font-size: 7.8pt; font-weight: 700; letter-spacing: 1.7pt; text-transform: uppercase; color: #0d1529; }
+.cabecera .doc { margin-left: auto; font-size: 7pt; letter-spacing: .5pt; text-transform: uppercase; color: #7a8698; }
 </style>
 
 </head>
@@ -238,7 +243,7 @@ Barber King | Manual de despliegue | Versión 1.0 | Noviembre de 2026
 
 <!-- Página 2: hoja de control -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -342,7 +347,7 @@ Barber King | Manual de despliegue | Versión 1.0 | Noviembre de 2026
 
 <!-- Página 3: índice -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -448,7 +453,7 @@ Barber King | Manual de despliegue | Versión 1.0 | Noviembre de 2026
 
 <!-- Página 4: presentación -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -560,7 +565,7 @@ Barber King | Manual de despliegue | Versión 1.0 | Noviembre de 2026
 
 <!-- Página 5: requisitos -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -674,7 +679,7 @@ Barber King | Manual de despliegue | Versión 1.0 | Noviembre de 2026
 
 <!-- Página 6: 2.1 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -736,7 +741,7 @@ Los datos de esta cuenta son personales y quedan vinculados a la identidad del t
 
 <!-- Página 7: 2.2 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -794,7 +799,7 @@ El correo del perfil público es distinto del correo de contacto. El primero lo 
 
 <!-- Página 8: 2.3 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -862,7 +867,7 @@ La dirección del perfil de pagos debe coincidir con el extracto bancario del me
 
 <!-- Página 9: 2.4 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -922,7 +927,7 @@ La dirección del perfil de pagos debe coincidir con el extracto bancario del me
 
 <!-- Página 10: 2.5 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -986,7 +991,7 @@ El teléfono se verifica por SMS después del pago. Si no se verifica, la cuenta
 
 <!-- Página 11: 2.6 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1048,7 +1053,7 @@ La cuota no se reembolsa si la verificación de identidad falla. Antes de pagar,
 
 <!-- Página 12: 2.7 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1110,7 +1115,7 @@ Sin la verificación de identidad, Play Console muestra el aviso <b>Para publica
 
 <!-- Página 13: 2.8 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1220,7 +1225,7 @@ Si compila con <b>--obfuscate --split-debug-info=build/symbols</b>, conserve la 
 
 <!-- Página 14: 2.8.1 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1262,7 +1267,7 @@ Si compila con <b>--obfuscate --split-debug-info=build/symbols</b>, conserve la 
 
 <!-- Página 15: 2.8.2 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1314,7 +1319,7 @@ No escriba la contraseña de la llave en este manual ni en el repositorio. Guár
 
 <!-- Página 14: 2.9 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1410,7 +1415,7 @@ Si cambia alguna contraseña demo, actualice la sección <b>Acceso a la app</b> 
 
 <!-- Página 15: 2.10 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1514,7 +1519,7 @@ Si cambia alguna contraseña demo, actualice la sección <b>Acceso a la app</b> 
 
 <!-- Página 16: 3.1 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1582,7 +1587,7 @@ Si la carpeta raíz queda vacía, Render busca el package.json en la raíz del r
 
 <!-- Página 17: 3.2 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1664,7 +1669,7 @@ En las capturas aparece <b>yarn</b> y una sugerencia con <b>--legacy-peer-deps</
 
 <!-- Página 18: 3.3 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1748,7 +1753,7 @@ Sin las tres variables de Cloudinary, cualquier subida responde 503. El disco de
 
 <!-- Página 19: 3.4 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1830,7 +1835,7 @@ El plan gratuito suspende la instancia por inactividad. La primera petición des
 
 <!-- Página 20: 3.5 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -1928,7 +1933,7 @@ No use <b>true</b> en lugar de <b>1</b>. Con true, Express confía en cualquier 
 
 <!-- Página 21: 3.6 -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -2022,7 +2027,7 @@ No use <b>true</b> en lugar de <b>1</b>. Con true, Express confía en cualquier 
 
 <!-- Página 22: checklist -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -2122,7 +2127,7 @@ No use <b>true</b> en lugar de <b>1</b>. Con true, Express confía en cualquier 
 
 <!-- Página 23: problemas -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 
@@ -2192,7 +2197,7 @@ Antes de abrir un tickets de soporte, revise los logs de Render y el estado del 
 
 <!-- Página 24: glosario -->
 
-<div class="hoja">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de despliegue</span></div>
 
 <div class="cuerpo">
 

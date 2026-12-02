@@ -32,6 +32,11 @@ tbody tr:nth-child(even) td { background: #f5f7fa; }
 .portada p { color: #5b6a80; margin: 0; }
 .logo-portada { display: block; margin: 0 auto 3mm; width: 30mm; height: auto; }
 code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f5f7fa; padding: 0 1mm; }
+
+.cabecera { position: absolute; top: 2.4mm; left: 16mm; right: 16mm; display: flex; align-items: center; gap: 2.4mm; height: 7.4mm; border-bottom: .35mm solid #e7dcbe; }
+.cabecera .sello { flex: none; width: 5.6mm; height: 5.6mm; background: url("../design/figma/marca/emblema-dorado.png") center / contain no-repeat; }
+.cabecera .marca-txt { font-size: 7.8pt; font-weight: 700; letter-spacing: 1.7pt; text-transform: uppercase; color: #0d1529; }
+.cabecera .doc { margin-left: auto; font-size: 7pt; letter-spacing: .5pt; text-transform: uppercase; color: #7a8698; }
 </style></head><body>
 
 <!-- PORTADA -->
@@ -63,7 +68,7 @@ code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f5f7fa; 
 <div class="pie"><span>Barber King · Manual de implementación</span><span>Página 1</span></div></div>
 
 <!-- INDICE -->
-<div class="hoja"><div class="cuerpo">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de implementación</span></div><div class="cuerpo">
 <p class="kicker">Índice</p>
 <h1>Contenido</h1>
 <ul class="indice">
@@ -84,7 +89,7 @@ code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f5f7fa; 
 <div class="pie"><span>Barber King · Manual de implementación</span><span>Página 2</span></div></div>
 
 <!-- 1. INTRODUCCION -->
-<div class="hoja"><div class="cuerpo">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de implementación</span></div><div class="cuerpo">
 <p class="kicker">1. Introducción, objetivo y alcance</p>
 <h2>1. Introducción, objetivo y alcance</h2>
 <p><b>Descripción corta del sistema.</b> Barber King es una aplicación móvil para Android (y preparada para iOS y Web) que conecta clientes con barberos. Permite reservar citas, consultar servicios y precios, ver el portafolio de los barberos, recibir recomendaciones de estilo con un asesor de inteligencia artificial y gestionar la agenda desde el teléfono.</p>
@@ -120,7 +125,7 @@ code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f5f7fa; 
 <div class="pie"><span>Barber King · Manual de implementación</span><span>Página 3</span></div></div>
 
 <!-- 3. ARQUITECTURA -->
-<div class="hoja"><div class="cuerpo">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de implementación</span></div><div class="cuerpo">
 <p class="kicker">3. Arquitectura del sistema</p>
 <h2>3. Arquitectura del sistema</h2>
 <p>La app Flutter se comunica con la API REST de Express desplegada en Render. La API consulta Supabase para los datos, Cloudinary para los archivos, Groq para el asesor de IA y el proveedor de correo para los mensajes.</p>
@@ -162,7 +167,7 @@ code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f5f7fa; 
 <div class="pie"><span>Barber King · Manual de implementación</span><span>Página 4</span></div></div>
 
 <!-- 5. ESTRUCTURA -->
-<div class="hoja"><div class="cuerpo">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de implementación</span></div><div class="cuerpo">
 <p class="kicker">5. Estructura del proyecto</p>
 <h2>5. Estructura del proyecto</h2>
 <p><b>Backend.</b></p>
@@ -217,7 +222,7 @@ code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f5f7fa; 
 <div class="pie"><span>Barber King · Manual de implementación</span><span>Página 5</span></div></div>
 
 <!-- 7. API -->
-<div class="hoja"><div class="cuerpo">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de implementación</span></div><div class="cuerpo">
 <p class="kicker">7. Documentación de la API</p>
 <h2>7. Documentación de la API</h2>
 <p>Base URL: <code>https://barber-king.onrender.com/api</code>. Todas las rutas marcadas con token requieren el encabezado <code>Authorization: Bearer &lt;token&gt;</code>. El token se obtiene al iniciar sesión o registrarse.</p>
@@ -283,7 +288,7 @@ code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f5f7fa; 
 <div class="pie"><span>Barber King · Manual de implementación</span><span>Página 6</span></div></div>
 
 <!-- 8. SEGURIDAD -->
-<div class="hoja"><div class="cuerpo">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de implementación</span></div><div class="cuerpo">
 <p class="kicker">8. Seguridad</p>
 <h2>8. Seguridad</h2>
 <ul>
@@ -322,7 +327,7 @@ code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f5f7fa; 
 <div class="pie"><span>Barber King · Manual de implementación</span><span>Página 7</span></div></div>
 
 <!-- 10. INSTALACION -->
-<div class="hoja"><div class="cuerpo">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de implementación</span></div><div class="cuerpo">
 <p class="kicker">10. Instalación local y despliegue</p>
 <h2>10. Instalación local y despliegue</h2>
 <h3>Backend en local</h3>
@@ -362,7 +367,7 @@ code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f5f7fa; 
 <div class="pie"><span>Barber King · Manual de implementación</span><span>Página 8</span></div></div>
 
 <!-- 11. MANTENIMIENTO -->
-<div class="hoja"><div class="cuerpo">
+<div class="hoja"><div class="cabecera"><span class="sello" aria-hidden="true"></span><span class="marca-txt">Barber King</span><span class="doc">Manual de implementación</span></div><div class="cuerpo">
 <p class="kicker">11. Mantenimiento</p>
 <h2>11. Mantenimiento</h2>
 <h3>Cómo agregar una función nueva</h3>
