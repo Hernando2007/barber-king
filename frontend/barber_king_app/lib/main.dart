@@ -1,23 +1,44 @@
+import 'dart:async';
+
 import 'package:barber_king_app/core/config/api_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/sentry_config.dart';
 import 'core/theme.dart';
-import 'routes/app_routes.dart'; // Ajusta la ruta según la ubicación exacta de tu ApiConfig
+import 'routes/app_routes.dart';
 
 void main() async {
   // Asegura la inicialización de los bindings de Flutter antes de llamadas asíncronas
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Detecta si la app corre en dispositivo físico o emulador antes de cargar la interfaz
-  await ApiConfig.initialize();
+  // Detecta si la app corre en dispositivo físico o emulador antes de cargar la interfaz.
+  // Si falla o se demora, la app debe arrancar igual.
+  try {
+    await ApiConfig.initialize().timeout(const Duration(seconds: 2));
+  } catch (_) {
+    // Se continúa con la URL remota configurada.
+  }
 
-  // Sentry toma los errores no capturados solo si se pegó un DSN; si no,
-  // arranca la app normal (ver core/sentry_config.dart).
-  await SentryConfig.iniciar(() async {
+  var appIniciada = false;
+
+  void iniciarApp() {
+    if (appIniciada) return;
+    appIniciada = true;
     runApp(const BarberKingApp());
-  });
+  }
+
+  // Sentry toma los errores no capturados solo si se pegó un DSN.
+  // No puede bloquear el arranque: si tarda o falla, la app se muestra igual.
+  unawaited(
+    SentryConfig.iniciar(() async {
+      iniciarApp();
+    }).catchError((Object _) {
+      iniciarApp();
+    }),
+  );
+
+  Timer(const Duration(seconds: 3), iniciarApp);
 }
 
 class BarberKingApp extends StatelessWidget {

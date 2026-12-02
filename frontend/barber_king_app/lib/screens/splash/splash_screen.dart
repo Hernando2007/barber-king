@@ -46,9 +46,26 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _iniciar() async {
-    await Future.delayed(const Duration(milliseconds: 2000));
+    await Future.delayed(const Duration(milliseconds: 1800));
 
-    final autenticado = await _auth.estaAutenticado();
+    var autenticado = false;
+
+    try {
+      autenticado = await _auth
+          .estaAutenticado()
+          .timeout(const Duration(seconds: 4));
+    } catch (_) {
+      // Si la sesión guardada está dañada, se limpia y se pide iniciar sesión.
+      autenticado = false;
+
+      try {
+        await _auth
+            .reiniciarAlmacenSesion()
+            .timeout(const Duration(seconds: 2));
+      } catch (_) {
+        // No se bloquea la navegación por esto.
+      }
+    }
 
     if (!mounted) return;
 

@@ -44,12 +44,23 @@ class AuthService {
     }
   }
 
-  Future<String?> obtenerToken() {
-    return _storage.read(key: 'token');
+  Future<String?> obtenerToken() async {
+    try {
+      return await _storage.read(key: 'token');
+    } catch (_) {
+      // El almacén seguro puede quedar ilegible en algunos equipos.
+      return null;
+    }
   }
 
   Future<Map<String, dynamic>?> obtenerUsuario() async {
-    final raw = await _storage.read(key: 'usuario');
+    String? raw;
+
+    try {
+      raw = await _storage.read(key: 'usuario');
+    } catch (_) {
+      return null;
+    }
 
     if (raw == null || raw.isEmpty) {
       return null;
@@ -79,6 +90,22 @@ class AuthService {
     await _limpiarSesionLocal();
     await _storage.delete(key: 'token');
     await _storage.delete(key: 'usuario');
+  }
+
+  /// Deja el almacén de sesión limpio aunque esté dañado.
+  /// Se usa cuando el arranque detecta que no puede leer la sesión.
+  Future<void> reiniciarAlmacenSesion() async {
+    try {
+      await _storage.deleteAll();
+    } catch (_) {
+      // Si el almacén está corrupto, igual se intenta limpiar las preferencias.
+    }
+
+    try {
+      await _limpiarSesionLocal();
+    } catch (_) {
+      // No se detiene el arranque por esto.
+    }
   }
 
   Future<void> _guardarSesion(Map<String, dynamic> data) async {

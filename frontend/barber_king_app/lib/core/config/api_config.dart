@@ -26,6 +26,12 @@ class ApiConfig {
 
   /// Inicializa la URL base detectando si es emulador o celular físico
   static Future<void> initialize() async {
+    // Con la URL remota fija no hace falta consultar el tipo de equipo.
+    // Se evita una llamada nativa que puede fallar o demorar el arranque.
+    if (useRemote) {
+      return;
+    }
+
     if (_override.isNotEmpty) {
       _cachedOrigin = _override;
       return;
