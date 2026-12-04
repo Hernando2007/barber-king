@@ -22,12 +22,11 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 <p><b>Fecha:</b> 27 de noviembre de 2026</p>
 <p><b>Autores:</b> Yonanderson Marroquín, Hernando Botello</p>
 <hr>
-<h2>1. Introducción</h2>
-<h3>1.1 Propósito</h3>
+<h2>1. Introducci?n</h2><h3>1.1 Prop?sito</h3>
 <p>Este documento especifica los requisitos de software de <b>Barber King</b>, una aplicación móvil multiplataforma que conecta clientes con barberos profesionales. Está dirigido a desarrolladores, analistas, testers y stakeholders del proyecto.</p>
-<h3>1.2 Ámbito del sistema</h3>
+<h3>1.2 Alcance</h3>
 <p>Barber King opera en barberías de Colombia (inicialmente municipios, con posibilidad de expansión nacional e internacional). Permite a clientes buscar barberos, consultar servicios y precios, reservar turnos, calificar y recibir recomendaciones de corte mediante inteligencia artificial. Los barberos gestionan su agenda, horarios, servicios, portafolio y ubicación.</p>
-<h3>1.3 Alcance</h3>
+
 <p>El sistema incluye:</p>
 <ul>
 <li>Aplicación móvil para Android (preparada para iOS y Web).</li>
@@ -38,14 +37,14 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 <li>Notificaciones y recordatorios de citas.</li>
 </ul>
 <p>No incluye pasarela de pagos ni chat directo entre usuarios; la comunicación se realiza a través del asesor de IA.</p>
-<h3>1.4 Justificación</h3>
+<h3>1.3 Justificaci?n</h3>
 <p>Los clientes enfrentan dificultad para encontrar barberos calificados cerca de su ubicación, falta de información sobre precios y disponibilidad, e imposibilidad de reservar con anticipación. Los barberos tienen visibilidad limitada, gestión manual de turnos y pérdida de clientes potenciales. Barber King resuelve estas problemáticas digitalizando la relación cliente-barbero.</p>
-<h3>1.5 Personal involucrado</h3>
+<h3>1.4 Personal involucrado</h3>
 <table><thead><tr><th>Nombre</th><th>Rol</th><th>Responsabilidades</th><th>Contacto</th></tr></thead><tbody>
 <tr><td>Yonanderson Marroquín</td><td>Analista de requisitos / Desarrollador</td><td>Levantamiento de requisitos, documentación técnica</td><td>yonandersonmarroquin13@gmail.com</td></tr>
 <tr><td>Hernando Botello</td><td>Desarrollador / Analista de requisitos</td><td>Diseño de diagramas, implementación</td><td>hernandobotellovargas2007@gmail.com</td></tr>
 </tbody></table>
-<h3>1.6 Definiciones, acrónimos y abreviaturas</h3>
+<h3>1.5 Definiciones, acr?nimos y abreviaturas</h3>
 <ul>
 <li><b>Cliente:</b> persona que utiliza los servicios del barbero y reserva citas desde la app.</li>
 <li><b>Barbero:</b> profesional que ofrece servicios de corte, afeitado y cuidado personal.</li>
@@ -56,20 +55,16 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 <li><b>JWT:</b> JSON Web Token.</li>
 <li><b>RLS:</b> Row Level Security.</li>
 </ul>
-<h3>1.7 Referencias</h3>
+<h3>1.6 Referencias</h3>
 <ul>
 <li>Repositorio: github.com/Hernando2007/barber-king</li>
 <li>Backend: barber-king.onrender.com</li>
 <li>Documentación de Flutter: flutter.dev</li>
 <li>Documentación de Supabase: supabase.com/docs</li>
 </ul>
-<h3>1.8 Resumen</h3>
-<p>Este documento describe las características, funcionalidades y restricciones de Barber King. La Sección 1 presenta el propósito y alcance. La Sección 2 describe el sistema de forma general. La Sección 3 detalla los requisitos específicos, funcionales y no funcionales.</p>
-<hr>
-<h2>2. Descripción general</h2>
-<h3>2.1 Objetivo general</h3>
+<h2>2. Descripci?n general</h2><h3>2.1 Objetivo general</h3>
 <p>Dar a conocer el trabajo de diferentes barberos y generar una forma rápida para que las personas encuentren un barbero según sus gustos y ubicación.</p>
-<h3>2.2 Objetivos específicos</h3>
+<h3>2.2 Objetivos espec?ficos</h3>
 <ul>
 <li>Implementar un sistema de registro y perfiles diferenciados para barberos y clientes.</li>
 <li>Desarrollar un motor de búsqueda con filtros por ubicación, precio, especialidad y calificación.</li>
@@ -79,20 +74,7 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 </ul>
 <h3>2.3 Perspectiva del producto</h3>
 <p>Barber King es una aplicación móvil gratuita que conecta la demanda de servicios de barbería con la oferta de profesionales. Elimina barreras como la búsqueda manual y las citas presenciales, ofreciendo una solución digital integral.</p>
-<h3>2.4 Características del usuario</h3>
-<ul>
-<li><b>Barberos:</b> digitalizan su agenda, amplían su visibilidad, gestionan reservas, muestran portafolio, precios y disponibilidad.</li>
-<li><b>Clientes:</b> exploran opciones por ubicación, presupuesto y reseñas, y reservan turnos.</li>
-<li><b>Administradores:</b> gestionan usuarios, servicios, barberos, citas y reseñas.</li>
-</ul>
-<h3>2.5 Restricciones generales</h3>
-<ul>
-<li>Depende de que los barberos mantengan actualizada su disponibilidad en tiempo real.</li>
-<li>La precisión de la IA depende de la calidad, iluminación y ángulo de la foto.</li>
-<li>Requiere conexión a internet.</li>
-<li>Los grupos etarios objetivo son 16-17 y mayores de 18 años.</li>
-</ul>
-<h3>2.6 Funciones del producto</h3>
+<h3>2.4 Funcionalidad del producto</h3>
 <ul>
 <li>Registro y gestión de perfiles (barberos y clientes).</li>
 <li>Búsqueda y filtrado de barberos.</li>
@@ -104,13 +86,19 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 <li>Ubicación en tiempo real de barberos.</li>
 </ul>
 <p><img src="imagenes-srs/pagina-12-1.png" alt="Diagrama general del sistema"></p>
-<h3>2.7 Características de los usuarios</h3>
+<h3>2.5 Caracter??sticas del usuario</h3>
+<ul>
+<li><b>Barberos:</b> digitalizan su agenda, amplían su visibilidad, gestionan reservas, muestran portafolio, precios y disponibilidad.</li>
+<li><b>Clientes:</b> exploran opciones por ubicación, presupuesto y reseñas, y reservan turnos.</li>
+<li><b>Administradores:</b> gestionan usuarios, servicios, barberos, citas y reseñas.</li>
+</ul>
+
 <table><thead><tr><th>Rol</th><th>Descripción</th><th>Permisos principales</th></tr></thead><tbody>
 <tr><td>Cliente</td><td>Busca barberos y reserva citas</td><td>Buscar, reservar, calificar, editar perfil</td></tr>
 <tr><td>Barbero</td><td>Ofrece servicios y gestiona agenda</td><td>Gestionar horarios, servicios, portafolio, ubicación</td></tr>
 <tr><td>Administrador</td><td>Gestiona el negocio</td><td>Usuarios, servicios, barberos, citas, verificaciones</td></tr>
 </tbody></table>
-<h3>2.8 Suposiciones</h3>
+<h3>2.6 Suposiciones y dependencias</h3><p><strong>Suposiciones</strong></p>
 <ul>
 <li>Los barberos mantendrán sus perfiles actualizados con información veraz.</li>
 <li>Los clientes priorizarán a los barberos mejor calificados.</li>
@@ -118,8 +106,21 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 <li>La IA reducirá la indecisión de nuevos usuarios.</li>
 </ul>
 <hr>
-<h2>3. Requisitos específicos</h2>
-<h3>3.1 Requisitos funcionales</h3>
+<p><strong>Dependencias y restricciones</strong></p>
+<ul>
+<li>Depende de que los barberos mantengan actualizada su disponibilidad en tiempo real.</li>
+<li>La precisión de la IA depende de la calidad, iluminación y ángulo de la foto.</li>
+<li>Requiere conexión a internet.</li>
+<li>Los grupos etarios objetivo son 16-17 y mayores de 18 años.</li>
+</ul>
+<h3>2.7 Evoluci??n previsible del sistema</h3><p>El sistema Barber King est? dise?ado para facilitar la gesti?n de turnos y la visibilidad de los barberos. A futuro se contempla:</p>
+<ul>
+<li><strong>Ampliaci?n de pagos:</strong> incorporar opciones de pago y abonos dentro de la aplicaci?n.</li>
+<li><strong>Mejoras en la IA:</strong> ampliar las recomendaciones de estilo y el an?lisis de imagen.</li>
+<li><strong>M?s canales de notificaci?n:</strong> reforzar avisos y recordatorios seg?n las necesidades del negocio.</li>
+<li><strong>Expansi?n del servicio:</strong> adaptar la aplicaci?n a nuevas barber?as y ciudades.</li>
+</ul>
+<h2>3. Requisitos espec?ficos</h2><h3>3.1 Requisitos comunes de los interfaces</h3><h4>3.1.1 Interfaces de usuario</h4><p>Aplicaci?n m?vil para Android con interfaz t?ctil, dise?ada en modo oscuro y con navegaci?n por pantallas. Los usuarios interact?an mediante formularios, botones, listas y carga de im?genes.</p><h4>3.1.2 Interfaces de hardware</h4><p>Tel?fono inteligente Android (versi?n 8.0 o superior) con c?mara, acceso a internet y almacenamiento para fotos de perfil y portafolio. Para pruebas se us? un equipo Samsung SM-A266M.</p><h4>3.1.3 Interfaces de Software</h4><p>Frontend en Flutter/Dart, backend en Node.js con Express, base de datos PostgreSQL en Supabase, almacenamiento de archivos en Cloudinary y servicio de IA con Groq.</p><h4>3.1.4 Interfaces de comunicaci?n</h4><p>Comunicaci?n cliente-servidor por HTTPS mediante API REST en formato JSON. El backend se expone en Render y la app consume los endpoints bajo <code>/api</code>.</p><h3>3.2 Requisitos funcionales</h3>
 <p>#### RF001 - Registrar barbero</p>
 <p><img src="imagenes-srs/pagina-14-1.png" alt="Diagrama de caso de uso"></p>
 <table><thead><tr><th>Campo</th><th>Detalle</th></tr></thead><tbody>
@@ -237,7 +238,7 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 <tr><td>Flujo principal</td><td>Subir foto → IA analiza el rostro → IA recomienda corte.</td></tr>
 <tr><td>Resultado esperado</td><td>Recomendación de corte generada.</td></tr>
 </tbody></table>
-<h3>3.2 Requisitos no funcionales</h3>
+<h3>3.3 Requisitos no funcionales</h3>
 <table><thead><tr><th>ID</th><th>Nombre</th><th>Propósito</th><th>Descripción</th><th>Prioridad</th></tr></thead><tbody>
 <tr><td>RNF001</td><td>Autenticación</td><td>Verificar identidad del usuario</td><td>Login con correo/contraseña y Google; tokens JWT</td><td>Alta</td></tr>
 <tr><td>RNF002</td><td>Seguridad</td><td>Proteger la información</td><td>Hash bcrypt, HTTPS, RLS en Supabase, rate limiting</td><td>Alta</td></tr>
@@ -248,7 +249,7 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 <tr><td>RNF007</td><td>Mantenibilidad</td><td>Facilidad de cambio</td><td>Código modular, pruebas unitarias</td><td>Media</td></tr>
 <tr><td>RNF008</td><td>Privacidad</td><td>Protección de datos</td><td>Política de privacidad, eliminación de datos, cifrado en tránsito</td><td>Alta</td></tr>
 </tbody></table>
-<h3>3.3 Otros requisitos</h3>
+<h4>3.3.1 Otros requisitos</h4>
 <ul>
 <li>Compatibilidad con Android 8.0 o superior.</li>
 <li>Soporte para modo oscuro/claro según el sistema.</li>
@@ -256,8 +257,7 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 <li>Soporte para español (Colombia).</li>
 </ul>
 <hr>
-<h2>4. Anexos</h2>
-<h3>4.1 Tecnologías utilizadas</h3>
+<h2>4. Ap?ndices</h2><h3>4.1 Documentaci?n de an?lisis</h3><p>Los casos de uso y diagramas de an?lisis del sistema se encuentran documentados en la secci?n 3.2 Requisitos funcionales (RF001 a RF013), donde cada requisito incluye su diagrama y su descripci?n.</p><h4>4.1.1 Diagrama de clases</h4><p>El modelo de clases del sistema se representa a trav?s de las entidades principales: Usuario, Barbero, Cliente, Servicio, Cita, Horario, Rese?a, Foto de portafolio y Verificaci?n. La relaci?n central se da entre usuarios, citas y servicios.</p><h3>4.2 Documentaci?n de dise?o del software</h3><p>El dise?o de Barber King separa la aplicaci?n m?vil (Flutter) y la API (Node.js/Express). La app consume servicios REST y presenta vistas por rol: cliente, barbero y administrador.</p><h4>4.2.1 Interfaces gr?ficas</h4><p>Las interfaces gr?ficas est?n documentadas en el manual de usuario y en el prototipo de Figma del proyecto. Incluyen pantallas de acceso, registro, agenda, servicios, perfil, chat de IA y administraci?n.</p><h4>4.2.2 Modelo arquitect?nico</h4><p>La arquitectura es cliente-servidor. El cliente m?vil se comunica por HTTPS con la API REST; la API gestiona la l?gica de negocio, autenticaci?n y acceso a datos en Supabase y Cloudinary.</p><h4>4.2.3 Patrones de dise?o</h4><p>Se usa separaci?n por capas (rutas, controladores, servicios y configuraci?n), componentes reutilizables en Flutter y manejo centralizado de configuraci?n de API y autenticaci?n.</p><h4>4.2.4 Modelo de datos</h4><h4>4.2.4.1 Modelo relacional</h4><p>La base de datos relacional en Supabase/PostgreSQL almacena usuarios, perfiles de barbero, servicios, citas, horarios, rese?as, portafolio y verificaciones, con claves for?neas entre entidades.</p><h4>4.2.4.2 Diccionario de datos</h4><p>El diccionario de datos se encuentra asociado al esquema de base de datos del proyecto en Supabase y a las migraciones/definiciones usadas por el backend.</p><h3>4.3 Tecnolog?as utilizadas</h3>
 <ul>
 <li><b>Frontend:</b> Flutter 3.47, Dart</li>
 <li><b>Backend:</b> Node.js 20, Express 5</li>
@@ -268,7 +268,7 @@ img { max-width: 100%; height: auto; border: .3mm solid #d8dde5; border-radius: 
 <li><b>Errores:</b> Sentry</li>
 <li><b>Autenticación:</b> JWT, Google Sign-In</li>
 </ul>
-<h3>4.2 Repositorio y enlaces</h3>
+<h3>4.4 Repositorio y enlaces</h3>
 <ul>
 <li>Repositorio: github.com/Hernando2007/barber-king</li>
 <li>Backend: barber-king.onrender.com</li>
